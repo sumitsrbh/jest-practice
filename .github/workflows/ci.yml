@@ -14,6 +14,26 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v6
 
+      - name: Inspect runner environment
+        run: |
+          echo "Operating System:"
+          uname -a
+
+          echo "Current Directory:"
+          pwd
+
+          echo "Node Version:"
+          node --version
+
+          echo "pnpm Version:"
+          pnpm --version
+
+          echo "Repository Workspace:"
+          echo "$GITHUB_WORKSPACE"
+
+          echo "Project Files:"
+          ls -la
+
       - name: Setup pnpm
         uses: pnpm/action-setup@v5
         with:
